@@ -1,0 +1,28 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: helloapp
+  namespace: argocd
+  # Deleting this Application also deletes the resources it deployed.
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/bbassettaudain/devops-task-formlabs.git
+    targetRevision: master
+    path: k8s
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: helloapp
+  syncPolicy:
+    automated:
+      prune: true # delete resources that were removed from git
+      selfHeal: true # revert changes made to the cluster by hand
+    syncOptions:
+      - CreateNamespace=true
+    # Labels for the namespace Argo CD creates: enforce the "restricted"
+    # Pod Security Standard, which the helloapp pods already meet.
+    managedNamespaceMetadata:
+      labels:
+        pod-security.kubernetes.io/enforce: restricted
