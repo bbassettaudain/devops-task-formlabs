@@ -9,4 +9,4 @@ resources:
 images:
 - name: helloapp
   newName: ghcr.io/bbassettaudain/devops-task-formlabs
-  newTag: unset
+  newTag: c14d8328e1953064a2d7bd97279a98f9684f66ba
