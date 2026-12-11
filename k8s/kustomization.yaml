@@ -1,9 +1,12 @@
+# CI rewrites images[0].newTag (and newName) with `kustomize edit set image`
+# on every push to master; Argo CD deploys whatever is committed here.
+# Kept in kustomize's own formatting so each deploy commit is a one-line diff.
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 resources:
-  - deployment.yaml
-  - service.yaml
+- deployment.yaml
+- service.yaml
 images:
-  - name: helloapp
-    newName: ghcr.io/bbassettaudain/devops-task-formlabs
-    newTag: unset # CI replaces this with the commit SHA it built
+- name: helloapp
+  newName: ghcr.io/bbassettaudain/devops-task-formlabs
+  newTag: unset
